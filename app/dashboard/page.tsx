@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { User, PlusCircle} from "lucide-react";
 import Link from "next/link";
 import { useAccount, useChainId, usePublicClient } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletLinkButton } from "@stability-nexus/walletlink";
 import { decode, loadList } from "@/lib/storage";
 import { getAuctionService } from "@/lib/auction-service";
 
@@ -113,7 +113,7 @@ export default function Dashboard() {
             </div>
           )}
         </div>
-        {!isConnected && <ConnectButton />}
+        {!isConnected && <WalletLinkButton label="Connect Wallet" />}
       </div>
 
       {isConnected && (
