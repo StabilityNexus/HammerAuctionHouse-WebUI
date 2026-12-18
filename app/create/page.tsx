@@ -14,7 +14,7 @@ import {
   usePublicClient,
   useChainId,
 } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletLinkButton } from "@stability-nexus/walletlink";
 import {
   getAuctionService,
   EnglishAuctionParams,
@@ -357,7 +357,7 @@ export default function CreateAuction() {
           <p className="text-muted-foreground mb-8">
             You need to connect your wallet to create an auction on HAH.
           </p>
-          <ConnectButton />
+          <WalletLinkButton label="Connect Wallet" />
         </div>
       </div>
     );

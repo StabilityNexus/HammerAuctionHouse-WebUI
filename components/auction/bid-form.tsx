@@ -23,7 +23,7 @@ import {
   useWaitForTransactionReceipt,
   useChainId,
 } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletLinkModal } from "@stability-nexus/walletlink";
 import { getAuctionService } from "@/lib/auction-service";
 import { Address, formatEther, parseEther } from "viem";
 import { VickreyCommitForm } from "./vickrey-commit-form";
@@ -39,6 +39,7 @@ export function BidForm({ auction }: BidFormProps) {
   const [bidAmount, setBidAmount] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [walletModalOpen, setWalletModalOpen] = useState(false);
   const account = useAccount();
   const {
     writeContract,
@@ -238,13 +239,10 @@ export function BidForm({ auction }: BidFormProps) {
             .
           </p>
         </div>
-        <ConnectButton.Custom>
-          {({ openConnectModal }) => (
-            <Button onClick={openConnectModal} className="w-full">
-              Connect Wallet
-            </Button>
-          )}
-        </ConnectButton.Custom>
+        <Button onClick={() => setWalletModalOpen(true)} className="w-full">
+          Connect Wallet
+        </Button>
+        <WalletLinkModal open={walletModalOpen} onOpenChange={setWalletModalOpen} />
       </div>
     );
   }

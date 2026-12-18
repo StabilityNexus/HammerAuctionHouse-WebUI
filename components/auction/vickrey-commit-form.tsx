@@ -12,7 +12,7 @@ import {
   useWaitForTransactionReceipt,
   useChainId,
 } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { WalletLinkButton } from "@stability-nexus/walletlink";
 import { VickreyAuctionService } from "@/lib/services/vickrey-auction-service";
 import { toast } from "sonner";
 import {
@@ -146,7 +146,7 @@ export function VickreyCommitForm({ auction }: VickreyCommitFormProps) {
     return (
       <div className="bg-muted p-4 rounded-lg text-center">
         <p className="mb-4">Connect your wallet to commit a bid</p>
-        <ConnectButton />
+        <WalletLinkButton label="Connect Wallet" />
       </div>
     );
   }

@@ -9,7 +9,7 @@ import { getAuctionService } from "@/lib/auction-service";
 import { decode } from "@/lib/storage";
 import { AuctionDetail } from "./auction-detail";
 import { useSearchParams } from "next/navigation";
-import { ConnectButton } from "@/components/ui/wallet-button";
+import { WalletLinkButton } from "@stability-nexus/walletlink";
 
 function AuctionsContent() {
   const searchParams = useSearchParams();
@@ -173,7 +173,7 @@ function AuctionsContent() {
             <p className="text-muted-foreground max-w-md">
               Please connect your wallet to browse and participate in auctions.
             </p>
-            <ConnectButton />
+            <WalletLinkButton label="Connect Wallet" />
           </div>
         </div>
       </div>
